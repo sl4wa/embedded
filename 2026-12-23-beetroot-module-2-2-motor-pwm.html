@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
+<link rel="stylesheet" href="style.css?v=1798288822" />
+<link rel="icon" href="favicon.png" /> 
+<meta http-equiv="Content-Security-Policy"
+      content="script-src 'none'; object-src 'none'; form-action 'none';" />
+<title>Beetroot 2.2 — керування двигуном через програмний ШІМ &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="siteheader">
+<div class="shell-container">
+    <a href="./" class="brand">
+        <span class="brand-title">Rostyslav Bulyha</span>
+        <span class="brand-motto">Embedded Portfolio</span>
+    </a>
+    
+    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+</div>
+</header>
+
+<div class="page-layout">
+<main class="pagecontent" id="main-content" tabindex="-1">
+<a class="back-link" href="./#2026-12-23-beetroot-module-2-2-motor-pwm">&larr; All posts</a>
+<article class="post">
+    <h1 class="page_title">Beetroot 2.2 — керування двигуном через програмний ШІМ</h1>
+    <p class="date"><time datetime="2026-12-23">23 Dec 2026</time></p>
+    <div class="page_body post-body"><p>Завдання — керувати швидкістю двигуна за допомогою ESP32-S3 і потенціометра.
+</p>
+<p>Двигун споживає близько 200 мА. Для виходу ESP32-S3 це забагато, тому двигун
+підключений через транзистор 2N2222.
+</p>
+<p><a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.000005%2010.20027730826997%2050%205%2050%205e-11%0AR%2064%2064%2064%2032%200%200%2040%203.3%200%200%200.5%0A174%2064%20160%2080%2064%201%2010000%200.5%20Speed%0Ag%2064%20160%2064%20192%200%200%0Aw%2080%20112%20224%20112%200%0AR%20224%20144%20224%20192%200%203%20500%201.65%201.65%200%200.5%0Aa%20224%20128%20320%20128%209%203.3%200%201000000%200%200%20100000%0Ab%20160%2032%20352%20240%200%0Aw%20320%20128%20384%20128%200%0Ar%20384%20128%20480%20128%200%201000%0At%20480%20128%20512%20128%200%201%200%200%20100%20default%0Ag%20512%20144%20512%20192%200%200%0Aw%20512%20112%20512%2064%200%0A415%20512%20-32%20512%2064%200%200.01%203%200.15%200.15%200.0001%200.001%201%200%0AR%20512%20-32%20512%20-64%200%200%2040%205%200%200%200.5%0Aw%20512%20-32%20592%20-32%200%0Aw%20512%2064%20592%2064%200%0Ad%20592%2064%20592%20-32%202%20default%0Ax%2012%20116%2036%20116%200%2014%20RV1%0Ax%20216%2056%20300%2056%200%2014%20ESP32-S3%0Ax%20100%20104%20150%20104%200%2012%20GPIO4%0Ax%20358%20116%20400%20116%200%2012%20GPIO15%0Ax%20424%20104%20440%20104%200%2014%20R1%0Ax%20532%20134%20556%20134%200%2014%20Q1%0Ax%20456%2020%20480%2020%200%2014%20M1%0Ax%20612%2020%20636%2020%200%2014%20D1%0A">Схема у Falstad</a>
+</p>
+<p>Спочатку транзистор перевірено без ESP32-S3, з різними резисторами на базі.
+З 220 Ом і 1 кОм двигун обертається, з 10 кОм — не стартує.
+</p>
+<p>Обрано 1 кОм: струм через нього — 2,5 мА. З 220 Ом — майже 11 мА,
+а вихід ESP32-S3 бажано навантажувати не більше ніж на 10 мА.
+</p>
+<p><img class="breadboard-photo" src="files/beetroot-module-2-2-motor-switch.webp" alt="Двигун, транзистор 2N2222, резистор 1 кОм, захисний діод і модуль живлення на макетній платі" width="548" height="731" />
+<span class="photo-caption">Перевірка транзистора без ESP32-S3</span>
+</p>
+<p>Далі транзистором керує ESP32-S3 через програмний ШІМ. Ручка потенціометра вправо — двигун розганяється,
+вліво — сповільнюється і зупиняється.
+</p>
+<p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-2/2.2-soft-pwm-motor">Код на GitHub</a>
+</p>
+<p><img class="breadboard-photo" src="files/beetroot-module-2-2-motor-pwm.webp" alt="ESP32-S3, потенціометр, транзистор і модуль живлення на макетній платі, поруч двигун" width="548" height="731" />
+<span class="photo-caption">ESP32-S3, потенціометр, транзистор і модуль живлення на макетній платі, поруч двигун</span>
+</p>
+</div>
+</article>
+<nav class="post-nav" aria-label="Posts">
+    
+    <a class="post-older" href="2026-12-22-beetroot-module-2-1-cpp.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Beetroot 2.1 — Blink на класах C++ і ETL</a>
+</nav>
+</main>
+<aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
+<h2 class="widget-title" id="widget-posts">Recent posts</h2>
+<ul class="side-menu"><li><a href="2026-12-23-beetroot-module-2-2-motor-pwm.html">Beetroot 2.2 — керування двигуном через програмний ШІМ</a></li><li><a href="2026-12-22-beetroot-module-2-1-cpp.html">Beetroot 2.1 — Blink на класах C++ і ETL</a></li><li><a href="2026-12-15-beetroot-module-1-twilight-switch.html">Beetroot, мініпроєкт 1 — сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-beetroot-module-1-7-stm32.html">Beetroot 1.7 — точність АЦП на STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-beetroot-module-1-6-adc.html">Beetroot 1.6 — фоторезистор і АЦП на ESP32-S3</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_archives">
+<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li><li><a href="blog-2026-11.html">November 2026</a></li></ul>
+</section></aside>
+</div>
+<footer class="sitefooter">
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    
+</footer>
+</body></html>
+<!-- generated 26 Dec 2026 12:40:22 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
