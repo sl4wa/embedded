@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
+<link rel="stylesheet" href="style.css?v=1797705143" />
+<link rel="icon" href="favicon.png" /> 
+<meta http-equiv="Content-Security-Policy"
+      content="script-src 'none'; object-src 'none'; form-action 'none';" />
+<title>Beetroot, мініпроєкт «Сутінковий перемикач на STM32F411 та ESP32-S3» &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="siteheader">
+<div class="shell-container">
+    <a href="./" class="brand">
+        <span class="brand-title">Rostyslav Bulyha</span>
+        <span class="brand-motto">Embedded Portfolio</span>
+    </a>
+    
+    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+</div>
+</header>
+
+<div class="page-layout">
+<main class="pagecontent" id="main-content" tabindex="-1">
+<a class="back-link" href="./#2026-12-15-beetroot-module-1-twilight-switch">&larr; All posts</a>
+<article class="post">
+    <h1 class="page_title">Beetroot, мініпроєкт «Сутінковий перемикач на STM32F411 та ESP32-S3»</h1>
+    <p class="date"><time datetime="2026-12-15">15 Dec 2026</time></p>
+    <div class="page_body post-body"><p>STM32F411 вмикає світлодіодну гірлянду, коли темніє, і вимикає,
+коли стає світло. Освітленість вимірює фоторезистор, гірлянду комутує реле.
+</p>
+<p>Фоторезистор живиться від 3,3 В і підключений до аналогового входу плати,
+реле — від 5 В і до цифрового виходу. Гірлянда вмикається контактами реле.
+</p>
+<p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/mini-project-twilight-switch/01-stm32">Код на GitHub</a>
+</p>
+<p><img class="breadboard-photo" src="files/beetroot-module-1-twilight-switch-stm32.webp" alt="STM32F411 Black Pill, реле і гірлянда на макетній платі" width="548" height="731" />
+<span class="photo-caption">STM32F411 Black Pill, реле і гірлянда на макетній платі</span>
+</p>
+<h2>Гістерезис</h2>
+
+<p>Плата вимірює напругу на виході дільника з фоторезистором: що темніше,
+то вона нижча. Реле вмикається, коли напруга падає нижче 1500 мВ,
+і вимикається вище 1700 мВ.
+Між порогами реле зберігає попередній стан, тому не клацає, коли освітленість
+коливається біля одного порогу.
+</p>
+<h2>Керування реле</h2>
+
+<p>Реле працює як вимикач: коли воно вмикається, його контакти COM і NO
+замикаються, і струм іде в коло гірлянди.
+</p>
+<p>Мікроконтролер керує реле через транзистор, який відокремлює коло реле
+на 5 В від мікроконтролера. За рівня <code>HIGH</code> на виході
+транзистор відкривається, і реле вмикається. За рівня <code>LOW</code>
+реле вимикається.
+</p>
+</div>
+</article>
+<nav class="post-nav" aria-label="Posts">
+    <a class="post-newer" href="2026-12-17-analog-twilight-switch.html" rel="prev"><span class="post-nav-label">&larr; Newer</span> Мініпроєкт «Сутінковий перемикач на двох транзисторах»</a>
+    <a class="post-older" href="2026-12-15-beetroot-module-1-7-stm32.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Beetroot 1.7 — точність АЦП на STM32F411 і ESP32-S3</a>
+</nav>
+</main>
+<aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
+<h2 class="widget-title" id="widget-posts">Recent posts</h2>
+<ul class="side-menu"><li><a href="2026-12-17-analog-twilight-switch.html">Мініпроєкт «Сутінковий перемикач на двох транзисторах»</a></li><li><a href="2026-12-15-beetroot-module-1-twilight-switch.html">Beetroot, мініпроєкт «Сутінковий перемикач на STM32F411 та ESP32-S3»</a></li><li><a href="2026-12-15-beetroot-module-1-7-stm32.html">Beetroot 1.7 — точність АЦП на STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-beetroot-module-1-6-adc.html">Beetroot 1.6 — фоторезистор і АЦП на ESP32-S3</a></li><li><a href="2026-12-14-beetroot-module-1-5-signals.html">Beetroot 1.5 — імпульси і брязкіт кнопки на ESP32-S3</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_archives">
+<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li><li><a href="blog-2026-11.html">November 2026</a></li></ul>
+</section></aside>
+</div>
+<footer class="sitefooter">
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    
+</footer>
+</body></html>
+<!-- generated 19 Dec 2026 18:32:23 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
