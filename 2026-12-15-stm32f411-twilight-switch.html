@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
+<link rel="stylesheet" href="style.css?v=1798569331" />
+<link rel="icon" href="favicon.png" /> 
+<meta http-equiv="Content-Security-Policy"
+      content="script-src 'none'; object-src 'none'; form-action 'none';" />
+<title>Сутінковий перемикач на STM32F411 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="siteheader">
+<div class="shell-container">
+    <a href="./" class="brand">
+        <span class="brand-title">Rostyslav Bulyha</span>
+        <span class="brand-motto">Embedded Portfolio</span>
+    </a>
+    
+    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+</div>
+</header>
+
+<div class="page-layout">
+<main class="pagecontent" id="main-content" tabindex="-1">
+<a class="back-link" href="./#2026-12-15-stm32f411-twilight-switch">&larr; All posts</a>
+<article class="post">
+    <h1 class="page_title">Сутінковий перемикач на STM32F411</h1>
+    <p class="date"><time datetime="2026-12-15">15 Dec 2026</time></p>
+    <div class="page_body post-body"><p>Коли темніє, STM32F411 вмикає світлодіод через реле, а коли стає світло — вимикає.
+Зміни освітленості плата відстежує за допомогою фоторезистора.
+</p>
+<p>Дільник напруги з фоторезистором живиться від 3,3 В. Його вихід підключено
+до аналогового входу плати. Реле живиться від 5 В, а керує ним цифровий вихід плати.
+</p>
+<p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/mini-project-twilight-switch/01-stm32">Код на GitHub</a>
+</p>
+<p><img class="breadboard-photo" src="files/stm32-twilight-switch-breadboard.webp" alt="STM32F411 Black Pill, реле і світлодіод на макетній платі, світлодіод горить" width="544" height="688" />
+<span class="photo-caption">STM32F411 Black Pill, реле і світлодіод на макетній платі, світлодіод горить</span>
+</p>
+<h2>Гістерезис</h2>
+
+<p>Плата вимірює напругу на виході дільника з фоторезистором: що темніше,
+то вона нижча. Реле вмикається, коли напруга падає нижче 1500 мВ,
+і вимикається вище 1700 мВ.
+Між порогами реле зберігає попередній стан, тому не клацає, коли освітленість
+коливається біля одного порогу.
+</p>
+<h2>Керування реле</h2>
+
+<p>Коли реле спрацьовує, контакти COM і NO замикаються, і світлодіод засвічується.
+</p>
+<p>Мікроконтролер керує реле через транзистор, який відокремлює коло реле
+на 5 В від мікроконтролера. За рівня <code>HIGH</code> на виході
+транзистор відкривається, і реле вмикається. За рівня <code>LOW</code>
+реле вимикається.
+</p>
+</div>
+</article>
+<nav class="post-nav" aria-label="Posts">
+    <a class="post-newer" href="2026-12-23-esp32-s3-motor-pwm.html" rel="prev"><span class="post-nav-label">&larr; Newer</span> Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a>
+    <a class="post-older" href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Порівняння точності АЦП STM32F411 і ESP32-S3</a>
+</nav>
+</main>
+<aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
+<h2 class="widget-title" id="widget-posts">Recent posts</h2>
+<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Керування світлодіодами через транзистори на ESP32-S3</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння точності АЦП STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик освітленості з фоторезистором на ESP32-S3</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_archives">
+<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li></ul>
+</section></aside>
+</div>
+<footer class="sitefooter">
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    
+</footer>
+</body></html>
+<!-- generated 29 Dec 2026 18:35:31 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xml:base="https://sl4wa.github.io/embedded/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+ <title>Rostyslav Bulyha · Embedded Portfolio</title>
+ <link>https://sl4wa.github.io/embedded/</link>
+ <description>Embedded development portfolio: circuits, measurements and ESP32-S3 firmware</description>
+ <language>uk</language>
+<item>
+ <title>Керування світлодіодами через транзистори на ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-29-esp32-s3-transistor-leds.html</link>
+ <description>&lt;p&gt;Кожен світлодіод блимає зі своїм інтервалом. Програма керує всіма трьома
+в одному циклі без викликів &lt;code&gt;delay()&lt;/code&gt;.&lt;/p&gt;
+</description>
+ <pubDate>29 Dec 2026 09:25:02 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-29-esp32-s3-transistor-leds at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-23-esp32-s3-motor-pwm.html</link>
+ <description>&lt;p&gt;Завдання — керувати швидкістю двигуна за допомогою ESP32-S3 і потенціометра.&lt;/p&gt;
+</description>
+ <pubDate>23 Dec 2026 11:30:45 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-23-esp32-s3-motor-pwm at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Сутінковий перемикач на STM32F411</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-15-stm32f411-twilight-switch.html</link>
+ <description>&lt;p&gt;Коли темніє, STM32F411 вмикає світлодіод через реле, а коли стає світло — вимикає.
+Зміни освітленості плата відстежує за допомогою фоторезистора.&lt;/p&gt;
+</description>
+ <pubDate>15 Dec 2026 14:11:34 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-15-stm32f411-twilight-switch at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Порівняння точності АЦП STM32F411 і ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-15-stm32f411-esp32-s3-adc-accuracy.html</link>
+ <description>&lt;p&gt;STM32F411 і ESP32-S3 вимірюють напругу від 0,5 до 3 В.
+Щоб оцінити похибку АЦП, результати порівняно з показами мультиметра.&lt;/p&gt;
+</description>
+ <pubDate>15 Dec 2026 10:14:15 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-15-stm32f411-esp32-s3-adc-accuracy at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Датчик освітленості з фоторезистором на ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-14-esp32-s3-photoresistor-adc.html</link>
+ <description>&lt;p&gt;ESP32-S3 вимірює напругу на виході дільника з фоторезистором
+і вмикає світлодіод, коли темніє.&lt;/p&gt;
+</description>
+ <pubDate>14 Dec 2026 08:50:44 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-14-esp32-s3-photoresistor-adc at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Усунення брязкоту контактів кнопки на ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-14-esp32-s3-button-debounce.html</link>
+ <description>&lt;p&gt;ESP32-S3 рахує натискання кнопки. Через брязкіт контактів програма може
+зарахувати одне натискання кілька разів.&lt;/p&gt;
+</description>
+ <pubDate>14 Dec 2026 08:50:44 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-14-esp32-s3-button-debounce at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Керування світлодіодами за допомогою кнопок на ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-09-esp32-s3-buttons-rgb.html</link>
+ <description>&lt;p&gt;Одна кнопка змінює частоту блимання зеленого світлодіода,
+а друга — колір вбудованого RGB-світлодіода на ESP32-S3.&lt;/p&gt;
+</description>
+ <pubDate>9 Dec 2026 16:39:42 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-09-esp32-s3-buttons-rgb at https://sl4wa.github.io/embedded</guid>
+</item>
+<item>
+ <title>Почергове блимання світлодіодів на ESP32-S3</title>
+ <link>https://sl4wa.github.io/embedded/2026-12-03-esp32-s3-blink.html</link>
+ <description>&lt;p&gt;ESP32-S3 по черзі вмикає кожен із трьох світлодіодів на одну секунду.&lt;/p&gt;
+</description>
+ <pubDate>3 Dec 2026 13:43:19 +0000</pubDate>
+ <guid isPermaLink="false">2026-12-03-esp32-s3-blink at https://sl4wa.github.io/embedded</guid>
+</item>
+
+</channel>
+</rss>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="274" viewBox="0 10 700 274">
+<rect x="0" y="10" width="700" height="274" fill="#fff"/>
+<path fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" d="M142 45H158M150 45V70M144 70h12v32h-12zM150 102V128M141 146H159M163 132l9 6M163 139l9 6M134 186V214M134 194L150 184M134 206L150 216M150 146V184M150 216V262M140 262H160M144 267H156M148 272H152M64 200H78M78 194h32v12h-32zM110 200H134M372 45H388M380 45V84M374 142h12v32h-12zM380 174V200M371 218H389M393 204l9 6M393 211l9 6M364 86V114M364 94L380 84M364 106L380 116M380 116V142M380 218V262M370 262H390M374 267H386M378 272H382M294 100H308M308 94h32v12h-32zM340 100H364M602 45H618M610 45V84M604 142h12v32h-12zM610 174V200M601 218H619M623 204l9 6M623 211l9 6M594 86V114M594 94L610 84M594 106L610 116M610 116V142M610 218V262M600 262H620M604 267H616M608 272H612M524 100H538M538 94h32v12h-32zM570 100H594"/>
+<path d="M141 128H159L150 146Z" fill="#e33" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+<path d="M176 140.7l-7 -1l3.4 -5z" fill="#333"/>
+<path d="M176 147.7l-7 -1l3.4 -5z" fill="#333"/>
+<path d="M149 215.4l-3.6 -6.9l-4 6.6z" fill="#333" transform="translate(-1 -.6)"/>
+<path d="M371 200H389L380 218Z" fill="#fc2" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406 212.7l-7 -1l3.4 -5z" fill="#333"/>
+<path d="M406 219.7l-7 -1l3.4 -5z" fill="#333"/>
+<path d="M379 115.4l-3.6 -6.9l-4 6.6z" fill="#333" transform="translate(-1 -.6)"/>
+<path d="M601 200H619L610 218Z" fill="#3b4" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+<path d="M636 212.7l-7 -1l3.4 -5z" fill="#333"/>
+<path d="M636 219.7l-7 -1l3.4 -5z" fill="#333"/>
+<path d="M596 92.8l7.6 -.2l-3.2 -6.6z" fill="#333" transform="translate(1 0)"/>
+<g fill="#000" font-family="sans-serif" font-size="13">
+<text x="150" y="37" text-anchor="middle">+5 В</text>
+<text x="162" y="90" text-anchor="start">1 кОм</text>
+<text x="182" y="143" text-anchor="start">червоний</text>
+<text x="162" y="204" text-anchor="start">2N2222</text>
+<text x="58" y="204" text-anchor="end">GPIO17</text>
+<text x="94" y="188" text-anchor="middle">10 кОм</text>
+<text x="380" y="37" text-anchor="middle">+5 В</text>
+<text x="392" y="162" text-anchor="start">220 Ом</text>
+<text x="412" y="215" text-anchor="start">жовтий</text>
+<text x="392" y="104" text-anchor="start">2N2222</text>
+<text x="288" y="104" text-anchor="end">GPIO16</text>
+<text x="324" y="88" text-anchor="middle">1 кОм</text>
+<text x="610" y="37" text-anchor="middle">+3,3 В</text>
+<text x="622" y="162" text-anchor="start">220 Ом</text>
+<text x="642" y="215" text-anchor="start">зелений</text>
+<text x="622" y="104" text-anchor="start">BC557B</text>
+<text x="518" y="104" text-anchor="end">GPIO15</text>
+<text x="554" y="88" text-anchor="middle">10 кОм</text>
+</g>
+</svg>

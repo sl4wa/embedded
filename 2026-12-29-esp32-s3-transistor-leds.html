@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
+<link rel="stylesheet" href="style.css?v=1798569331" />
+<link rel="icon" href="favicon.png" /> 
+<meta http-equiv="Content-Security-Policy"
+      content="script-src 'none'; object-src 'none'; form-action 'none';" />
+<title>Керування світлодіодами через транзистори на ESP32-S3 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="siteheader">
+<div class="shell-container">
+    <a href="./" class="brand">
+        <span class="brand-title">Rostyslav Bulyha</span>
+        <span class="brand-motto">Embedded Portfolio</span>
+    </a>
+    
+    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+</div>
+</header>
+
+<div class="page-layout">
+<main class="pagecontent" id="main-content" tabindex="-1">
+<a class="back-link" href="./#2026-12-29-esp32-s3-transistor-leds">&larr; All posts</a>
+<article class="post">
+    <h1 class="page_title">Керування світлодіодами через транзистори на ESP32-S3</h1>
+    <p class="date"><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <div class="page_body post-body"><p>Кожен світлодіод блимає зі своїм інтервалом. Програма керує всіма трьома
+в одному циклі без викликів <code>delay()</code>.
+</p>
+<p><img class="breadboard-photo" src="files/esp32-s3-transistor-leds-breadboard.webp" alt="ESP32-S3, три світлодіоди з транзисторами і модуль живлення на макетній платі, світлодіоди горять" width="731" height="548" />
+<span class="photo-caption">Пристрій на макетній платі</span>
+</p>
+<h2>Схема</h2>
+
+<p><img class="breadboard-photo" src="files/esp32-s3-transistor-leds-schematic.svg" alt="Схема: червоний світлодіод у колі колектора 2N2222 на GPIO17, жовтий у колі емітера 2N2222 на GPIO16, зелений у колі колектора BC557B на GPIO15" width="700" height="274" />
+<span class="photo-caption">Принципова схема трьох каскадів. <a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.0005%2010.2%2050%205%2050%205e-11%0AR%2096%20224%2048%20224%200%202%202.5%201.65%201.65%203.14159%200.5%0Ar%2096%20224%20176%20224%200%2010000%0At%20176%20224%20208%20224%200%201%200%200%20100%20default%0AR%20208%2080%20208%2048%200%200%2040%205%200%200%200.5%0Ar%20208%2080%20208%20144%200%201000%0A162%20208%20144%20208%20208%202%20default-led%201%200%200%200.01%0Ag%20208%20240%20208%20272%200%200%0AR%20320%2096%20272%2096%200%202%201%201.65%201.65%203.14159%200.5%0Ar%20320%2096%20400%2096%200%201000%0At%20400%2096%20432%2096%200%201%200%200%20100%20default%0AR%20432%2080%20432%2048%200%200%2040%205%200%200%200.5%0Ar%20432%20112%20432%20176%200%20220%0A162%20432%20176%20432%20240%202%20default-led%201%201%200%200.01%0Ag%20432%20240%20432%20272%200%200%0AR%20544%2096%20496%2096%200%202%200.5%201.65%201.65%200%200.5%0Ar%20544%2096%20624%2096%200%2010000%0At%20624%2096%20656%2096%200%20-1%200%200%20100%20default%0AR%20656%2080%20656%2048%200%200%2040%203.3%200%200%200.5%0Ar%20656%20112%20656%20176%200%20220%0A162%20656%20176%20656%20240%202%20default-led%200%201%200%200.01%0Ag%20656%20240%20656%20272%200%200%0A">Схема у Falstad</a></span>
+</p>
+<ul>
+  <li><strong>Ключ на NPN (2N2222).</strong> Світлодіод увімкнено в коло колектора.
+    Транзистор відкривається за високого рівня сигналу (<code>HIGH</code>).</li>
+  <li><strong>Емітерний повторювач (2N2222).</strong> Світлодіод увімкнено в коло емітера.
+    Напруга на емітері приблизно на 0,6 В нижча, ніж на базі, тому на резистор і світлодіод
+    припадає близько 2,7 В, а не 5 В.</li>
+  <li><strong>Ключ на PNP (BC557B).</strong> Транзистор відкривається за низького рівня
+    сигналу (<code>LOW</code>). Каскад живиться від 3,3 В. За живлення від 5 В напруги
+    на виході ESP32-S3 не вистачило б, щоб закрити транзистор.</li>
+</ul>
+
+<h2>Програма</h2>
+
+<p>Програму написано на C++ із фреймворком Arduino. На початку кожної ітерації
+<code>loop()</code> програма зчитує поточний час за допомогою <code>millis()</code>.
+Потім перевіряє кожен світлодіод і перемикає його, якщо заданий інтервал минув.
+</p>
+<ul>
+  <li>Час наступного перемикання відлічується від запланованого моменту, а не від фактичного,
+    тому похибка не накопичується.</li>
+  <li>Клас <code>Led</code> зберігає активний рівень виходу, тому каскади з прямою та
+    інверсною логікою обслуговує той самий код.</li>
+  <li>Піни та інтервали задано як <code>constexpr</code> в окремому просторі імен.</li>
+</ul>
+
+<p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-2/2.3-superloop">Код на GitHub</a>
+</p>
+<h2>Результати вимірювань</h2>
+
+<p>Струм кожного світлодіода визначено за спадом напруги на його резисторі.
+Усі значення — в межах заданого діапазону 2–10 мА.
+</p>
+<table>
+  <thead>
+    <tr><th scope="col">Світлодіод</th><th scope="col">Інтервал</th><th scope="col">Резистор</th><th scope="col">Спад напруги</th><th scope="col">Струм</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Червоний</th><td>200 мс</td><td>1 кОм</td><td>3,35 В</td><td>3,35 мА</td></tr>
+    <tr><th scope="row">Жовтий</th><td>500 мс</td><td>220 Ом</td><td>0,68 В</td><td>3,09 мА</td></tr>
+    <tr><th scope="row">Зелений</th><td>1000 мс</td><td>220 Ом</td><td>1,25 В</td><td>5,68 мА</td></tr>
+  </tbody>
+</table>
+</div>
+</article>
+<nav class="post-nav" aria-label="Posts">
+    
+    <a class="post-older" href="2026-12-23-esp32-s3-motor-pwm.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a>
+</nav>
+</main>
+<aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
+<h2 class="widget-title" id="widget-posts">Recent posts</h2>
+<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Керування світлодіодами через транзистори на ESP32-S3</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння точності АЦП STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик освітленості з фоторезистором на ESP32-S3</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_archives">
+<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li></ul>
+</section></aside>
+</div>
+<footer class="sitefooter">
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    
+</footer>
+</body></html>
+<!-- generated 29 Dec 2026 18:35:31 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->

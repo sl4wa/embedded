@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
+<link rel="stylesheet" href="style.css?v=1798569331" />
+<link rel="icon" href="favicon.png" /> 
+<meta http-equiv="Content-Security-Policy"
+      content="script-src 'none'; object-src 'none'; form-action 'none';" />
+<title>Усунення брязкоту контактів кнопки на ESP32-S3 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="siteheader">
+<div class="shell-container">
+    <a href="./" class="brand">
+        <span class="brand-title">Rostyslav Bulyha</span>
+        <span class="brand-motto">Embedded Portfolio</span>
+    </a>
+    
+    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+</div>
+</header>
+
+<div class="page-layout">
+<main class="pagecontent" id="main-content" tabindex="-1">
+<a class="back-link" href="index_pg2.html#2026-12-14-esp32-s3-button-debounce">&larr; All posts</a>
+<article class="post">
+    <h1 class="page_title">Усунення брязкоту контактів кнопки на ESP32-S3</h1>
+    <p class="date"><time datetime="2026-12-14">14 Dec 2026</time></p>
+    <div class="page_body post-body"><p>ESP32-S3 рахує натискання кнопки. Через брязкіт контактів програма може
+зарахувати одне натискання кілька разів.
+</p>
+<p>Кнопка підключена до входу ESP32-S3 з внутрішньою підтяжкою. У двох
+серіях паралельно кнопці підключено конденсатор 100 нФ.
+</p>
+<p>Натискання рахують три програми:
+</p>
+<ul>
+  <li><code>raw</code> рахує кожен спадний фронт без захисту від брязкоту.</li>
+  <li><code>delay</code> після натискання робить паузу на 50 мс.</li>
+  <li><code>stable</code> зараховує натискання, лише якщо сигнал залишається низьким протягом 50 мс.</li>
+</ul>
+
+<p>У кожній серії — 10 натискань. Покази лічильника зіставлено зі спадними
+фронтами на логічному аналізаторі.
+</p>
+<table>
+  <thead>
+    <tr><th scope="col">Програма</th><th scope="col">Конденсатор</th><th scope="col">Показ лічильника</th><th scope="col">Спадні фронти на аналізаторі</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row"><code>raw</code></th><td>немає</td><td>13</td><td>11</td></tr>
+    <tr><th scope="row"><code>raw</code></th><td>100 нФ</td><td>666</td><td>12</td></tr>
+    <tr><th scope="row"><code>delay</code></th><td>немає</td><td>11</td><td>12</td></tr>
+    <tr><th scope="row"><code>stable</code></th><td>немає</td><td>10</td><td>27</td></tr>
+    <tr><th scope="row"><code>stable</code></th><td>100 нФ</td><td>10</td><td>10</td></tr>
+  </tbody>
+</table>
+
+<p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/1.5-esp32-signals/02-button-debounce">Код на GitHub</a>
+</p>
+<p><img class="breadboard-photo" src="files/esp32-s3-button-debounce-breadboard.webp" alt="ESP32-S3, кнопка і логічний аналізатор на макетній платі" width="420" height="560" />
+<span class="photo-caption">ESP32-S3, кнопка і логічний аналізатор на макетній платі</span>
+</p>
+</div>
+</article>
+<nav class="post-nav" aria-label="Posts">
+    <a class="post-newer" href="2026-12-14-esp32-s3-photoresistor-adc.html" rel="prev"><span class="post-nav-label">&larr; Newer</span> Датчик освітленості з фоторезистором на ESP32-S3</a>
+    <a class="post-older" href="2026-12-09-esp32-s3-buttons-rgb.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Керування світлодіодами за допомогою кнопок на ESP32-S3</a>
+</nav>
+</main>
+<aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
+<h2 class="widget-title" id="widget-posts">Recent posts</h2>
+<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Керування світлодіодами через транзистори на ESP32-S3</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння точності АЦП STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик освітленості з фоторезистором на ESP32-S3</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_archives">
+<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li></ul>
+</section></aside>
+</div>
+<footer class="sitefooter">
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    
+</footer>
+</body></html>
+<!-- generated 29 Dec 2026 18:35:31 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
