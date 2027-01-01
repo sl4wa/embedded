@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
-<link rel="stylesheet" href="style.css?v=1798569331" />
+<meta name="description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Світлодіоди й кнопки на ESP32-S3" />
+<meta property="og:description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:image" content="https://sl4wa.github.io/embedded/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="style.css?v=1798914118" />
 <link rel="icon" href="favicon.png" /> 
 <meta http-equiv="Content-Security-Policy"
       content="script-src 'none'; object-src 'none'; form-action 'none';" />
-<title>Керування світлодіодами за допомогою кнопок на ESP32-S3 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+<title>Світлодіоди й кнопки на ESP32-S3 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
 </head><body>
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">Перейти до вмісту</a>
 <header class="siteheader">
 <div class="shell-container">
     <a href="./" class="brand">
@@ -18,51 +25,52 @@
         <span class="brand-motto">Embedded Portfolio</span>
     </a>
     
-    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+    <nav aria-label="Головне меню"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Проєкти</a></div></nav>
 </div>
 </header>
 
 <div class="page-layout">
 <main class="pagecontent" id="main-content" tabindex="-1">
-<a class="back-link" href="index_pg2.html#2026-12-09-esp32-s3-buttons-rgb">&larr; All posts</a>
+<a class="back-link" href="index_pg2.html#2026-12-09-esp32-s3-buttons-rgb">&larr; Усі проєкти</a>
 <article class="post">
-    <h1 class="page_title">Керування світлодіодами за допомогою кнопок на ESP32-S3</h1>
-    <p class="date"><time datetime="2026-12-09">9 Dec 2026</time></p>
-    <div class="page_body post-body"><p>Одна кнопка змінює частоту блимання зеленого світлодіода,
-а друга — колір вбудованого RGB-світлодіода на ESP32-S3.
+    <h1 class="page_title">Світлодіоди&#32;й&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</h1>
+    <p class="date">Опубліковано <time datetime="2026-12-09">9 грудня 2026</time> &middot;  <a class="nowrap" href="category-esp32-s3.html">ESP32-S3</a></p>
+    <div class="page_body post-body"><p><img class="breadboard-photo" src="files/esp32-s3-buttons-rgb-breadboard.webp" alt="ESP32-S3, зелений світлодіод і кнопка на макетній платі" width="420" height="415" />
+<span class="photo-caption"><a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.0005%2010.20027730826997%2050%205%2050%205e-11%0Ab%20112%20-48%20480%20256%200%0Ax%20128%20-24%20152%20-24%200%2014%20ESP32-S3%0As%2032%20176%2032%20240%200%201%20true%0Ag%2032%20240%2032%20272%200%200%0Ax%2048%20214%2072%20214%200%2014%20SW1%0Aw%2032%20176%20144%20176%200%0Ax%2056%20168%2080%20168%200%2012%20GPIO16%0AR%20144%2080%20144%2048%200%200%2040%203.3%200%200%200.5%0Ar%20144%2080%20144%20176%200%2045000%0AI%20144%20176%20208%20176%200%200.5%203.3%0Aw%20208%20176%20240%20176%200%0AR%20240%20144%20216%20144%200%200%2040%203.3%200%200%200.5%0A193%20240%20144%20336%20144%200%200%0Aw%20336%20144%20400%20144%200%0Aw%20400%20144%20400%2080%200%0A160%20448%2064%20352%2064%200%2020%2010000000000%202.5%0Aw%20352%2048%20352%200%200%0AR%20352%200%20304%200%200%202%201%201.65%201.65%200%200.5%0AR%20352%2080%20304%2080%200%202%205%201.65%201.65%200%200.5%0Aw%20448%2064%20560%2064%200%0Ax%20488%2056%20512%2056%200%2012%20GPIO15%0A162%20560%200%20560%2064%202%20default-led%200%201%200%200.01%0Ax%20580%2038%20604%2038%200%2014%20LED1%0Ar%20560%20-80%20560%200%200%20220%0Ax%20574%20-52%20598%20-52%200%2014%20R1%0AR%20560%20-80%20560%20-112%200%200%2040%203.3%200%200%200.5%0A">Симуляція у Falstad</a></span>
 </p>
-<p>Зелений світлодіод підключено до виходу ESP32-S3, а зовнішню кнопку — до входу.
+<p>Після першого натискання зовнішньої кнопки зелений світлодіод блимає
+раз за секунду, після другого — п’ять разів за секунду.
+Далі кожне натискання перемикає ці два режими.
 </p>
-<p>Після першого натискання зовнішньої кнопки світлодіод починає повільно блимати.
-Кожне наступне натискання змінює темп. У повільному режимі світлодіод змінює
-стан кожні 500 мс, у швидкому — кожні 100 мс.
-</p>
-<p>Кнопка BOOT на платі перемикає кольори RGB-світлодіода по колу —
+<p>Кнопка BOOT на платі перемикає кольори вбудованого RGB-світлодіода по колу:
 зелений, червоний, синій.
 </p>
 <p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/1.4-esp32-gpio/02-rgb-button">Код на GitHub</a>
 </p>
-<p><img class="breadboard-photo" src="files/esp32-s3-buttons-rgb-breadboard.webp" alt="ESP32-S3, зелений світлодіод і кнопка на макетній платі" width="420" height="560" />
-<span class="photo-caption">ESP32-S3, зелений світлодіод і кнопка на макетній платі</span>
-</p>
 </div>
 </article>
-<nav class="post-nav" aria-label="Posts">
-    <a class="post-newer" href="2026-12-14-esp32-s3-button-debounce.html" rel="prev"><span class="post-nav-label">&larr; Newer</span> Усунення брязкоту контактів кнопки на ESP32-S3</a>
-    <a class="post-older" href="2026-12-03-esp32-s3-blink.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Почергове блимання світлодіодів на ESP32-S3</a>
+<nav class="post-nav" aria-label="Сусідні проєкти">
+    <a class="post-newer" href="2026-12-14-esp32-s3-button-debounce.html" rel="prev"><span class="post-nav-label">&larr; Новіший</span> Усунення&#32;брязкоту&#32;контактів&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a>
+    <a class="post-older" href="2026-12-03-esp32-s3-blink.html" rel="next"><span class="post-nav-label">Старіший &rarr;</span> Почергове&#32;блимання&#32;світлодіодів&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a>
 </nav>
 </main>
 <aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
-<h2 class="widget-title" id="widget-posts">Recent posts</h2>
-<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Керування світлодіодами через транзистори на ESP32-S3</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння точності АЦП STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик освітленості з фоторезистором на ESP32-S3</a></li></ul>
+<h2 class="widget-title" id="widget-posts">Проєкти</h2>
+<ul class="side-menu"><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння&#32;точності&#32;АЦП&#32;STM32F411&#32;і&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик&#32;освітленості&#32;з&#32;фоторезистором&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-button-debounce.html">Усунення&#32;брязкоту&#32;контактів&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-09-esp32-s3-buttons-rgb.html" aria-current="page">Світлодіоди&#32;й&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-03-esp32-s3-blink.html">Почергове&#32;блимання&#32;світлодіодів&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_categories">
+<h2 class="widget-title" id="widget-blog_categories">Категорії</h2>
+<ul class="side-menu"><li><a href="category-esp32-s3.html">ESP32-S3</a> (7)</li><li><a href="category-stm32.html">STM32</a> (2)</li></ul>
 </section><section class="widget" aria-labelledby="widget-blog_archives">
-<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
-<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li></ul>
+<h2 class="widget-title" id="widget-blog_archives">Архів</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">Грудень 2026</a> (8)</li></ul>
+</section><section class="widget" aria-labelledby="widget-subscribe">
+<h2 class="widget-title" id="widget-subscribe">Підписка</h2>
+<a href="rss.xml" class="feed_icon"><img src="feed.png" alt="" width="16" height="16" /> RSS-стрічка</a>
 </section></aside>
 </div>
 <footer class="sitefooter">
-    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026&ndash;2027</p>
     
 </footer>
 </body></html>
-<!-- generated 29 Dec 2026 18:35:31 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
+<!-- generated 2 Jan 2027 18:21:58 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->

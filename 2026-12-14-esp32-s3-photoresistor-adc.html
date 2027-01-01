@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
-<link rel="stylesheet" href="style.css?v=1798569331" />
+<meta name="description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Датчик освітленості з фоторезистором на ESP32-S3" />
+<meta property="og:description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:image" content="https://sl4wa.github.io/embedded/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="style.css?v=1798914118" />
 <link rel="icon" href="favicon.png" /> 
 <meta http-equiv="Content-Security-Policy"
       content="script-src 'none'; object-src 'none'; form-action 'none';" />
 <title>Датчик освітленості з фоторезистором на ESP32-S3 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
 </head><body>
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">Перейти до вмісту</a>
 <header class="siteheader">
 <div class="shell-container">
     <a href="./" class="brand">
@@ -18,63 +25,60 @@
         <span class="brand-motto">Embedded Portfolio</span>
     </a>
     
-    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+    <nav aria-label="Головне меню"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Проєкти</a></div></nav>
 </div>
 </header>
 
 <div class="page-layout">
 <main class="pagecontent" id="main-content" tabindex="-1">
-<a class="back-link" href="./#2026-12-14-esp32-s3-photoresistor-adc">&larr; All posts</a>
+<a class="back-link" href="./#2026-12-14-esp32-s3-photoresistor-adc">&larr; Усі проєкти</a>
 <article class="post">
-    <h1 class="page_title">Датчик освітленості з фоторезистором на ESP32-S3</h1>
-    <p class="date"><time datetime="2026-12-14">14 Dec 2026</time></p>
-    <div class="page_body post-body"><p>ESP32-S3 вимірює напругу на виході дільника з фоторезистором
-і вмикає світлодіод, коли темніє.
+    <h1 class="page_title">Датчик&#32;освітленості&#32;з&#32;фоторезистором&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</h1>
+    <p class="date">Опубліковано <time datetime="2026-12-14">14 грудня 2026</time> &middot;  <a class="nowrap" href="category-esp32-s3.html">ESP32-S3</a></p>
+    <div class="page_body post-body"><p><img class="breadboard-photo" src="files/esp32-s3-photoresistor-adc-breadboard.webp" alt="Фоторезистор закрито пальцем, світлодіод світиться" width="420" height="464" />
+<span class="photo-caption"><a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.00005%2010.20027730826997%2050%205%2050%205e-11%0AR%2096%2064%2096%2032%200%200%2040%203.3%200%200%200.5%0A374%2096%2064%2096%20144%200%200.5%20Light%0Ax%20110%2090%20134%2090%200%2014%20LDR1%0Ar%2096%20144%2096%20224%200%2010000%0Ax%20110%20172%20134%20172%200%2014%20R1%0Ag%2096%20224%2096%20256%200%200%0Ab%20176%2048%20384%20208%200%0Ax%20232%2076%20256%2076%200%2014%20ESP32-S3%0Aw%2096%20144%20256%20144%200%0Ax%20128%20136%20152%20136%200%2012%20GPIO4%0AR%20256%20112%20232%20112%200%200%2040%202.4%200%200%200.5%0Aa%20256%20128%20352%20128%209%203.3%200%201000000%200%200%20100000%0Aw%20352%20128%20448%20128%200%0Ax%20392%20120%20416%20120%200%2012%20GPIO15%0Ar%20448%20128%20528%20128%200%20220%0Ax%20480%20104%20504%20104%200%2014%20R2%0A162%20528%20128%20592%20128%202%20default-led%200%201%200%200.01%0Ax%20544%20104%20568%20104%200%2014%20LED1%0Ag%20592%20128%20592%20160%200%200%0A">Симуляція у Falstad</a></span>
 </p>
-<p>Фоторезистор і резистор 10 кОм утворюють дільник напруги, його вихід
-підключений до входу АЦП. Що менше світла падає на фоторезистор, то нижча
-напруга.
+<ul class="facts">
+  <li><strong>2,8 В</strong> за кімнатного освітлення</li>
+  <li><strong>2,4 В</strong> поріг вмикання</li>
+  <li><strong>2,06 В</strong> під пальцем</li>
+</ul>
+
+<p>Що менше світла падає на
+фоторезистор,
+то нижча напруга на вході плати. Коли вона опускається нижче порога, <span class="nowrap">ESP32-S3</span>
+вмикає світлодіод, а коли знову піднімається — гасить.
 </p>
-<p>Коли напруга падає нижче 2,4 В, програма вмикає світлодіод.
-Коли напруга знову сягає 2,4 В, світлодіод гасне.
+<p>Досить закрити фоторезистор пальцем, і світлодіод засвічується. За кімнатного
+освітлення плата показала майже ту саму напругу,
+що й мультиметр.
 </p>
 <p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/1.6-esp32-adc/01-ldr-led">Код на GitHub</a>
 </p>
-<p><img class="breadboard-photo" src="files/esp32-s3-photoresistor-adc-breadboard.webp" alt="Фоторезистор закрито пальцем, світлодіод світиться" width="420" height="561" />
-<span class="photo-caption">Фоторезистор закрито пальцем, світлодіод світиться</span>
-</p>
-<p>АЦП працює з ослабленням 11 дБ. Кожні 100 мс програма обчислює напругу
-за кодом АЦП (<code>RAW</code> / 4095 × 3,1 В) і зчитує каліброване значення
-через <code>analogReadMilliVolts()</code>. Похибку обчислено відносно каліброваної напруги.
-</p>
-<table>
-  <thead>
-    <tr><th scope="col">Освітлення</th><th scope="col">Мультиметр, В</th><th scope="col">За формулою, В</th><th scope="col">З калібруванням, В</th><th scope="col">Похибка формули, %</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Закрито пальцем</th><td>2,09</td><td>1,817</td><td>2,060</td><td>−11,78</td></tr>
-    <tr><th scope="row">Кімнатне світло</th><td>2,80</td><td>2,534</td><td>2,795</td><td>−9,31</td></tr>
-    <tr><th scope="row">Під лампою</th><td>3,06</td><td>2,892</td><td>3,071</td><td>−5,84</td></tr>
-  </tbody>
-</table>
 </div>
 </article>
-<nav class="post-nav" aria-label="Posts">
-    <a class="post-newer" href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html" rel="prev"><span class="post-nav-label">&larr; Newer</span> Порівняння точності АЦП STM32F411 і ESP32-S3</a>
-    <a class="post-older" href="2026-12-14-esp32-s3-button-debounce.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Усунення брязкоту контактів кнопки на ESP32-S3</a>
+<nav class="post-nav" aria-label="Сусідні проєкти">
+    <a class="post-newer" href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html" rel="prev"><span class="post-nav-label">&larr; Новіший</span> Порівняння&#32;точності&#32;АЦП&#32;STM32F411&#32;і&#32;<span class="nowrap">ESP32-S3</span>&#32;</a>
+    <a class="post-older" href="2026-12-14-esp32-s3-button-debounce.html" rel="next"><span class="post-nav-label">Старіший &rarr;</span> Усунення&#32;брязкоту&#32;контактів&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a>
 </nav>
 </main>
 <aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
-<h2 class="widget-title" id="widget-posts">Recent posts</h2>
-<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Керування світлодіодами через транзистори на ESP32-S3</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння точності АЦП STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик освітленості з фоторезистором на ESP32-S3</a></li></ul>
+<h2 class="widget-title" id="widget-posts">Проєкти</h2>
+<ul class="side-menu"><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий&#32;вимикач&#32;на&#32;STM32F411&#32;</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння&#32;точності&#32;АЦП&#32;STM32F411&#32;і&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html" aria-current="page">Датчик&#32;освітленості&#32;з&#32;фоторезистором&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-button-debounce.html">Усунення&#32;брязкоту&#32;контактів&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-09-esp32-s3-buttons-rgb.html">Світлодіоди&#32;й&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_categories">
+<h2 class="widget-title" id="widget-blog_categories">Категорії</h2>
+<ul class="side-menu"><li><a href="category-esp32-s3.html">ESP32-S3</a> (7)</li><li><a href="category-stm32.html">STM32</a> (2)</li></ul>
 </section><section class="widget" aria-labelledby="widget-blog_archives">
-<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
-<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li></ul>
+<h2 class="widget-title" id="widget-blog_archives">Архів</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">Грудень 2026</a> (8)</li></ul>
+</section><section class="widget" aria-labelledby="widget-subscribe">
+<h2 class="widget-title" id="widget-subscribe">Підписка</h2>
+<a href="rss.xml" class="feed_icon"><img src="feed.png" alt="" width="16" height="16" /> RSS-стрічка</a>
 </section></aside>
 </div>
 <footer class="sitefooter">
-    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026&ndash;2027</p>
     
 </footer>
 </body></html>
-<!-- generated 29 Dec 2026 18:35:31 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
+<!-- generated 2 Jan 2027 18:21:58 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->

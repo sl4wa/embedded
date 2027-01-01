@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Embedded development portfolio: circuits, measurements and ESP32-S3 firmware" />
-<link rel="stylesheet" href="style.css?v=1798569331" />
+<meta name="description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Усунення брязкоту контактів кнопки на ESP32-S3" />
+<meta property="og:description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:image" content="https://sl4wa.github.io/embedded/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="style.css?v=1798914118" />
 <link rel="icon" href="favicon.png" /> 
 <meta http-equiv="Content-Security-Policy"
       content="script-src 'none'; object-src 'none'; form-action 'none';" />
 <title>Усунення брязкоту контактів кнопки на ESP32-S3 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
 </head><body>
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">Перейти до вмісту</a>
 <header class="siteheader">
 <div class="shell-container">
     <a href="./" class="brand">
@@ -18,69 +25,53 @@
         <span class="brand-motto">Embedded Portfolio</span>
     </a>
     
-    <nav aria-label="Main navigation"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Posts</a></div></nav>
+    <nav aria-label="Головне меню"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Проєкти</a></div></nav>
 </div>
 </header>
 
 <div class="page-layout">
 <main class="pagecontent" id="main-content" tabindex="-1">
-<a class="back-link" href="index_pg2.html#2026-12-14-esp32-s3-button-debounce">&larr; All posts</a>
+<a class="back-link" href="index_pg2.html#2026-12-14-esp32-s3-button-debounce">&larr; Усі проєкти</a>
 <article class="post">
-    <h1 class="page_title">Усунення брязкоту контактів кнопки на ESP32-S3</h1>
-    <p class="date"><time datetime="2026-12-14">14 Dec 2026</time></p>
-    <div class="page_body post-body"><p>ESP32-S3 рахує натискання кнопки. Через брязкіт контактів програма може
-зарахувати одне натискання кілька разів.
+    <h1 class="page_title">Усунення&#32;брязкоту&#32;контактів&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</h1>
+    <p class="date">Опубліковано <time datetime="2026-12-14">14 грудня 2026</time> &middot;  <a class="nowrap" href="category-esp32-s3.html">ESP32-S3</a></p>
+    <div class="page_body post-body"><p><img class="breadboard-photo" src="files/esp32-s3-button-debounce-breadboard.webp" alt="ESP32-S3, кнопка і логічний аналізатор на макетній платі" width="420" height="485" />
+<span class="photo-caption"><a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.0005%2010.20027730826997%2050%205%2050%205e-11%0Ab%20160%20-16%20704%20288%200%0Ax%20232%208%20256%208%200%2014%20ESP32-S3%0As%2032%20144%2032%20208%200%201%20true%0Ag%2032%20208%2032%20240%200%200%0Ax%2046%20172%2070%20172%200%2014%20SW1%0Ac%2096%20144%2096%20208%200%201e-7%200%200%0Ax%20110%20164%20134%20164%200%2014%20C1%0Ag%2096%20208%2096%20240%200%200%0Aw%2032%20144%2096%20144%200%0Aw%2096%20144%20192%20144%200%0Ax%20104%20136%20128%20136%200%2012%20GPIO16%0AR%20192%2048%20192%2016%200%200%2040%203.3%200%200%200.5%0Ar%20192%2048%20192%20144%200%2045000%0AI%20192%20144%20272%20144%200%200.5%203.3%0Ar%20272%20144%20352%20144%200%20100000%0Ac%20352%20144%20352%20208%200%201e-6%200%200%0Ag%20352%20208%20352%20240%200%200%0Ax%20288%20120%20312%20120%200%2012%2050%20ms%0A182%20352%20144%20448%20144%200%200.5%200.5%201.3%203.3%200%0A164%20448%20144%20544%20144%200%204%200%200%200%200%20false%200%0Ag%20448%20240%20448%20256%200%200%0Aw%20544%20144%20576%20144%200%0Aw%20544%20176%20576%20176%200%0Aw%20544%20208%20576%20208%200%0Aw%20544%20240%20576%20240%200%0A419%20576%20144%20672%20144%200%204%0A">Симуляція у Falstad</a></span>
 </p>
-<p>Кнопка підключена до входу ESP32-S3 з внутрішньою підтяжкою. У двох
-серіях паралельно кнопці підключено конденсатор 100 нФ.
+<p><span class="nowrap">ESP32-S3</span> рахує натискання кнопки. Контакти кнопки брязкотять, тому без захисту
+плата нараховувала більше натискань, ніж було насправді. Зайві спрацювання видно
+й на логічному аналізаторі.
 </p>
-<p>Натискання рахують три програми:
+<p>Захист подвійний: конденсатор біля кнопки згладжує брязкіт, а програма зараховує
+натискання, лише якщо кнопку тримають щонайменше 50 мс.
+Із 10 натискань плата нарахувала рівно 10.
 </p>
-<ul>
-  <li><code>raw</code> рахує кожен спадний фронт без захисту від брязкоту.</li>
-  <li><code>delay</code> після натискання робить паузу на 50 мс.</li>
-  <li><code>stable</code> зараховує натискання, лише якщо сигнал залишається низьким протягом 50 мс.</li>
-</ul>
-
-<p>У кожній серії — 10 натискань. Покази лічильника зіставлено зі спадними
-фронтами на логічному аналізаторі.
-</p>
-<table>
-  <thead>
-    <tr><th scope="col">Програма</th><th scope="col">Конденсатор</th><th scope="col">Показ лічильника</th><th scope="col">Спадні фронти на аналізаторі</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row"><code>raw</code></th><td>немає</td><td>13</td><td>11</td></tr>
-    <tr><th scope="row"><code>raw</code></th><td>100 нФ</td><td>666</td><td>12</td></tr>
-    <tr><th scope="row"><code>delay</code></th><td>немає</td><td>11</td><td>12</td></tr>
-    <tr><th scope="row"><code>stable</code></th><td>немає</td><td>10</td><td>27</td></tr>
-    <tr><th scope="row"><code>stable</code></th><td>100 нФ</td><td>10</td><td>10</td></tr>
-  </tbody>
-</table>
-
 <p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/1.5-esp32-signals/02-button-debounce">Код на GitHub</a>
-</p>
-<p><img class="breadboard-photo" src="files/esp32-s3-button-debounce-breadboard.webp" alt="ESP32-S3, кнопка і логічний аналізатор на макетній платі" width="420" height="560" />
-<span class="photo-caption">ESP32-S3, кнопка і логічний аналізатор на макетній платі</span>
 </p>
 </div>
 </article>
-<nav class="post-nav" aria-label="Posts">
-    <a class="post-newer" href="2026-12-14-esp32-s3-photoresistor-adc.html" rel="prev"><span class="post-nav-label">&larr; Newer</span> Датчик освітленості з фоторезистором на ESP32-S3</a>
-    <a class="post-older" href="2026-12-09-esp32-s3-buttons-rgb.html" rel="next"><span class="post-nav-label">Older &rarr;</span> Керування світлодіодами за допомогою кнопок на ESP32-S3</a>
+<nav class="post-nav" aria-label="Сусідні проєкти">
+    <a class="post-newer" href="2026-12-14-esp32-s3-photoresistor-adc.html" rel="prev"><span class="post-nav-label">&larr; Новіший</span> Датчик&#32;освітленості&#32;з&#32;фоторезистором&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a>
+    <a class="post-older" href="2026-12-09-esp32-s3-buttons-rgb.html" rel="next"><span class="post-nav-label">Старіший &rarr;</span> Світлодіоди&#32;й&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a>
 </nav>
 </main>
 <aside class="sidebar"><section class="widget" aria-labelledby="widget-posts">
-<h2 class="widget-title" id="widget-posts">Recent posts</h2>
-<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Керування світлодіодами через транзистори на ESP32-S3</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування швидкістю двигуна через програмний ШІМ на ESP32-S3</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий перемикач на STM32F411</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння точності АЦП STM32F411 і ESP32-S3</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик освітленості з фоторезистором на ESP32-S3</a></li></ul>
+<h2 class="widget-title" id="widget-posts">Проєкти</h2>
+<ul class="side-menu"><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння&#32;точності&#32;АЦП&#32;STM32F411&#32;і&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик&#32;освітленості&#32;з&#32;фоторезистором&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-button-debounce.html" aria-current="page">Усунення&#32;брязкоту&#32;контактів&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-09-esp32-s3-buttons-rgb.html">Світлодіоди&#32;й&#32;кнопки&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-03-esp32-s3-blink.html">Почергове&#32;блимання&#32;світлодіодів&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_categories">
+<h2 class="widget-title" id="widget-blog_categories">Категорії</h2>
+<ul class="side-menu"><li><a href="category-esp32-s3.html">ESP32-S3</a> (7)</li><li><a href="category-stm32.html">STM32</a> (2)</li></ul>
 </section><section class="widget" aria-labelledby="widget-blog_archives">
-<h2 class="widget-title" id="widget-blog_archives">Archives</h2>
-<ul class="side-menu"><li><a href="blog-2026-12.html">December 2026</a></li></ul>
+<h2 class="widget-title" id="widget-blog_archives">Архів</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">Грудень 2026</a> (8)</li></ul>
+</section><section class="widget" aria-labelledby="widget-subscribe">
+<h2 class="widget-title" id="widget-subscribe">Підписка</h2>
+<a href="rss.xml" class="feed_icon"><img src="feed.png" alt="" width="16" height="16" /> RSS-стрічка</a>
 </section></aside>
 </div>
 <footer class="sitefooter">
-    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026</p>
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026&ndash;2027</p>
     
 </footer>
 </body></html>
-<!-- generated 29 Dec 2026 18:35:31 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
+<!-- generated 2 Jan 2027 18:21:58 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->

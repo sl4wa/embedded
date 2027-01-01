@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="STM32" />
+<meta property="og:description" content="Embedded projects on ESP32-S3 and STM32: circuits, C firmware and measurements" />
+<meta property="og:image" content="https://sl4wa.github.io/embedded/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="style.css?v=1798914118" />
+<link rel="icon" href="favicon.png" /> 
+<meta http-equiv="Content-Security-Policy"
+      content="script-src 'none'; object-src 'none'; form-action 'none';" />
+<title>STM32 &middot; Rostyslav Bulyha · Embedded Portfolio</title>
+</head><body>
+<a class="skip-link" href="#main-content">Перейти до вмісту</a>
+<header class="siteheader">
+<div class="shell-container">
+    <a href="./" class="brand">
+        <span class="brand-title">Rostyslav Bulyha</span>
+        <span class="brand-motto">Embedded Portfolio</span>
+    </a>
+    
+    <nav aria-label="Головне меню"><div class="mainmenu"><a href="./"  class="mainmenu_curr" aria-current="true">Проєкти</a></div></nav>
+</div>
+</header>
+
+<div class="page-layout">
+<main class="pagecontent" id="main-content" tabindex="-1">
+<a class="back-link" href="./">&larr; Усі проєкти</a>
+<h1 class="page_title">STM32</h1>
+<div class="page_body post-list"><article class="post-preview">
+<h2 id="2026-12-15-stm32f411-twilight-switch"><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий&#32;вимикач&#32;на&#32;STM32F411&#32;</a></h2>
+<p class="date">Опубліковано <time datetime="2026-12-15">15 грудня 2026</time> &middot;  <a class="nowrap" href="category-stm32.html">STM32</a></p>
+<div class="news_item_body"><p><img class="breadboard-photo" src="files/stm32-twilight-switch-breadboard.webp" alt="STM32F411 Black Pill, реле і світлодіод на макетній платі, світлодіод горить" width="548" height="554" />
+<span class="photo-caption"><a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.00005%2010.20027730826997%2050%205%2050%205e-11%0AR%2096%2064%2096%2032%200%200%2040%203.3%200%200%200.5%0A374%2096%2064%2096%20144%200%200.5%20Light%0Ax%20110%2090%20134%2090%200%2014%20LDR1%0Ar%2096%20144%2096%20224%200%2010000%0Ax%20110%20172%20134%20172%200%2014%20R1%0Ag%2096%20224%2096%20256%200%200%0Aw%2096%20144%20192%20144%200%0Ax%20128%20136%20152%20136%200%2012%20PA2%0A183%20192%20144%20288%20144%200%200.5%201.5%201.7%203.3%200%0Ab%20160%2064%20320%20208%200%0Ax%20204%2092%20228%2092%200%2014%20STM32F411%0Aw%20288%20144%20336%20144%200%0Ax%20326%20136%20350%20136%200%2012%20PB9%0Ar%20336%20144%20416%20144%200%2010000%0Ax%20368%20120%20392%20120%200%2014%20R2%0At%20416%20144%20448%20144%200%201%200%200%20100%20default%0Ax%20468%20150%20492%20150%200%2014%20Q1%0Ag%20448%20160%20448%20208%200%200%0Aw%20448%20128%20448%20112%200%0Ar%20448%2032%20448%20112%200%2010000%0Ax%20462%2058%20486%2058%200%2014%20R3%0AR%20448%2032%20448%200%200%200%2040%205%200%200%200.5%0Aw%20448%20112%20512%20112%200%0Ar%20512%20112%20592%20112%200%201000%0Ax%20544%2088%20568%2088%200%2014%20R4%0At%20592%20112%20624%20112%200%20-1%200%200%20100%20default%0Ax%20644%20118%20668%20118%200%2014%20Q2%0AR%20624%2096%20624%2064%200%200%2040%205%200%200%200.5%0Aw%20624%20128%20624%20192%200%0Aw%20624%20192%20688%20192%200%0Ad%20624%20240%20624%20192%202%20default%0Ax%20640%20222%20664%20222%200%2014%20D1%0Aw%20624%20240%20688%20240%200%0Aw%20688%20208%20688%20240%200%0Ag%20688%20240%20688%20272%200%200%0A178%20688%20160%20752%20160%200%201%200.2%200%200.05%201000000%200.02%2070%0Ax%20736%20206%20760%20206%200%2014%20K1%0AR%20688%20160%20688%20112%200%200%2040%205%200%200%200.5%0Ab%20496%2032%20784%20304%200%0Ax%20512%2058%20536%2058%200%2014%20Relay%0Aw%20752%20176%20832%20176%200%0Ar%20832%20176%20832%20240%200%20220%0Ax%20846%20196%20870%20196%200%2014%20R5%0A162%20832%20240%20832%20304%202%20default-led%200%201%200%200.01%0Ax%20852%20278%20876%20278%200%2014%20LED1%0Ag%20832%20304%20832%20336%200%200%0A">Симуляція у Falstad</a></span>
+</p>
+<ul class="facts">
+  <li><strong>1,5 В</strong> нижче — реле вмикається</li>
+  <li><strong>1,7 В</strong> вище — вимикається</li>
+</ul>
+
+<p>Коли темніє, STM32F411 через реле вмикає світлодіод, а коли світлішає — гасить.
+</p>
+<p>Що менше світла падає на фоторезистор, то нижча напруга на вході плати.
+Реле вмикається й вимикається за різної напруги, тому не клацає,
+коли світло ледь змінюється.
+</p>
+<p>Модуль реле працює від 5&nbsp;В, а плата видає лише 3,3&nbsp;В, тому вмикає його
+через транзистор <span class="term"><button type="button" interestfor="note-2026-12-15-stm32f411-twilight-switch" popovertarget="note-2026-12-15-stm32f411-twilight-switch" aria-describedby="note-2026-12-15-stm32f411-twilight-switch">Q1</button><span class="note" id="note-2026-12-15-stm32f411-twilight-switch" popover>NPN 2N2222</span></span>.
+</p>
+<p><a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/mini-project-twilight-switch/01-stm32">Код на GitHub</a>
+</p>
+</div>
+
+</article><article class="post-preview">
+<h2 id="2026-12-15-stm32f411-esp32-s3-adc-accuracy"><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння&#32;точності&#32;АЦП&#32;STM32F411&#32;і&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></h2>
+<p class="date">Опубліковано <time datetime="2026-12-15">15 грудня 2026</time> &middot;  <a class="nowrap" href="category-esp32-s3.html">ESP32-S3</a>, <a class="nowrap" href="category-stm32.html">STM32</a></p>
+<div class="news_item_body"><ul class="photo-row">
+  <li><a href="files/stm32-adc-accuracy-breadboard.webp"><img class="breadboard-photo" src="files/stm32-adc-accuracy-breadboard.webp" alt="STM32F411 Black Pill і потенціометр 10 кОм на макетній платі" width="548" height="450" /></a></li>
+  <li><a href="files/esp32-s3-adc-accuracy-breadboard.webp"><img class="breadboard-photo" src="files/esp32-s3-adc-accuracy-breadboard.webp" alt="ESP32-S3 і потенціометр 10 кОм на макетній платі" width="548" height="450" /></a></li>
+</ul>
+
+<p><span class="photo-caption"><a href="https://www.falstad.com/circuit/circuitjs.html?euroResistors=true&amp;cct=%24%201%200.00005%2010.20027730826997%2050%205%2050%205e-11%0AR%2064%2064%2064%2032%200%200%2040%203.3%200%200%200.5%0A174%2064%20160%2080%2064%201%2010000%200.5%20STM32F411%0Ag%2064%20160%2064%20192%200%200%0Ax%2012%20116%2036%20116%200%2014%20RV1%0Aw%2080%20112%20128%20112%200%0Aw%20128%20112%20256%20112%200%0Ap%20128%20112%20128%20176%201%200%200%0Ag%20128%20176%20128%20192%200%200%0Ax%20142%20172%20166%20172%200%2012%20Multimeter%0Ab%20224%2048%20352%20144%200%0Ax%20248%2076%20272%2076%200%2014%20STM32F411%0Ax%20176%20104%20200%20104%200%2012%20PA2%0AO%20256%20112%20288%20112%201%200%0AR%20464%2064%20464%2032%200%200%2040%203.3%200%200%200.5%0A174%20464%20160%20480%2064%201%2010000%200.5%20ESP32-S3%0Ag%20464%20160%20464%20192%200%200%0Ax%20412%20116%20436%20116%200%2014%20RV2%0Aw%20480%20112%20528%20112%200%0Aw%20528%20112%20656%20112%200%0Ap%20528%20112%20528%20176%201%200%200%0Ag%20528%20176%20528%20192%200%200%0Ax%20542%20172%20566%20172%200%2012%20Multimeter%0Ab%20624%2048%20752%20144%200%0Ax%20648%2076%20672%2076%200%2014%20ESP32-S3%0Ax%20576%20104%20600%20104%200%2012%20GPIO4%0AO%20656%20112%20688%20112%201%200%0A">Симуляція у Falstad</a></span>
+</p>
+<p>STM32F411 вимірює напругу точніше. <span class="nowrap">ESP32-S3</span> без калібрування занижує її
+на 6–16&nbsp;%, а після калібрування майже не поступається.
+</p>
+<p>Обидві плати перевірено на шести значеннях напруги від 0,5 до 3&nbsp;В.
+Напруга змінювалася потенціометром, а покази плат порівнювалися з мультиметром.
+</p>
+<table>
+  <thead>
+    <tr><th scope="col">Плата</th><th scope="col">Середня похибка</th><th scope="col">Найбільша похибка</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">STM32F411</th><td><strong>0,5 %</strong></td><td>1,1 %</td></tr>
+    <tr><th scope="row"><span class="nowrap">ESP32-S3</span> без калібрування</th><td><strong>12,6 %</strong></td><td>16,4 %</td></tr>
+    <tr><th scope="row"><span class="nowrap">ESP32-S3</span> з калібруванням</th><td><strong>1,2 %</strong></td><td>2,2 %</td></tr>
+  </tbody>
+</table>
+
+<p>Код на GitHub: <a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/1.7-adc-comparison/01-stm32">STM32F411</a> ·
+<a href="https://github.com/sl4wa/embedded-beetroot/tree/main/module-1/1.7-adc-comparison/02-esp32"><span class="nowrap">ESP32-S3</span></a>
+</p>
+</div>
+
+</article></div>
+</main>
+<aside class="sidebar"><section class="widget" aria-labelledby="widget-recent_posts">
+<h2 class="widget-title" id="widget-recent_posts">Останні проєкти</h2>
+<ul class="side-menu"><li><a href="2026-12-29-esp32-s3-transistor-leds.html">Три&#32;схеми&#32;керування&#32;світлодіодом&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-23-esp32-s3-motor-pwm.html">Керування&#32;двигуном&#32;через&#32;ШІМ&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-15-stm32f411-twilight-switch.html">Сутінковий&#32;вимикач&#32;на&#32;STM32F411&#32;</a></li><li><a href="2026-12-15-stm32f411-esp32-s3-adc-accuracy.html">Порівняння&#32;точності&#32;АЦП&#32;STM32F411&#32;і&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li><li><a href="2026-12-14-esp32-s3-photoresistor-adc.html">Датчик&#32;освітленості&#32;з&#32;фоторезистором&#32;на&#32;<span class="nowrap">ESP32-S3</span>&#32;</a></li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_categories">
+<h2 class="widget-title" id="widget-blog_categories">Категорії</h2>
+<ul class="side-menu"><li><a href="category-esp32-s3.html">ESP32-S3</a> (7)</li><li><a href="category-stm32.html">STM32</a> (2)</li></ul>
+</section><section class="widget" aria-labelledby="widget-blog_archives">
+<h2 class="widget-title" id="widget-blog_archives">Архів</h2>
+<ul class="side-menu"><li><a href="blog-2026-12.html">Грудень 2026</a> (8)</li></ul>
+</section><section class="widget" aria-labelledby="widget-subscribe">
+<h2 class="widget-title" id="widget-subscribe">Підписка</h2>
+<a href="rss.xml" class="feed_icon"><img src="feed.png" alt="" width="16" height="16" /> RSS-стрічка</a>
+</section></aside>
+</div>
+<footer class="sitefooter">
+    <p class="sitecopyright">&copy; Rostyslav Bulyha, 2026&ndash;2027</p>
+    
+</footer>
+</body></html>
+<!-- generated 2 Jan 2027 18:21:58 +0000 by Thalassa CMS v. 0.3.75 (built Oct 15 2026) -->
